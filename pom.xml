@@ -98,7 +98,7 @@
                 <version>3.7.0</version>
                 <configuration>
                     <reuseForks>false</reuseForks>
-                    <argLine>${argLine} -XX:+EnableDynamicAgentLoading -Dcatalina.base=${project.build.directory}</argLine>
+                    <argLine>${argLine} -XX:+EnableDynamicAgentLoading --enable-native-access=ALL-UNNAMED -Dcatalina.base=${project.build.directory}</argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -499,7 +499,7 @@
         </dependency>
         <dependency>
            <groupId>org.hibernate.search</groupId>
-           <artifactId>hibernate-search-backend-lucene</artifactId>
+           <artifactId>hibernate-search-backend-lucene-next</artifactId>
            <version>${hibernate-search.version}</version>
         </dependency>
 
@@ -692,7 +692,7 @@
         <logback.version>1.6.10</logback.version>
         <log4j.version>2.26.1</log4j.version>
         <lombok.version>1.18.48</lombok.version>
-        <lucene.version>9.12.3</lucene.version>
+        <lucene.version>10.4.0</lucene.version>
         <mockito.version>5.25.0</mockito.version>
         <opencsv.version>5.12.0</opencsv.version>
         <poi.version>5.5.1</poi.version>
