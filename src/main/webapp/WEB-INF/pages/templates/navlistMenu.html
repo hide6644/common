@@ -3,15 +3,15 @@
     xmlns:th="http://www.thymeleaf.org"
     lang="ja">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <title>Navlist Menu</title>
 </head>
 <body>
     <ul class="nav nav-pills flex-column" th:fragment="nav_ul(currentNavlistMenu)" th:if="${currentNavlistMenu} == 'admin' or ${currentNavlistMenu} == 'activeUsersForm'">
-        <li class="nav-item nav-header" th:text="#{admin.topForm}"></li>
+        <li class="nav-item fw-bold text-uppercase small text-muted px-3 py-1" th:text="#{admin.topForm}"></li>
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="dropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span th:text="#{admin.master.topForm}" th:remove="tag"></span> <span class="caret"></span>
+                <span th:text="#{admin.master.topForm}" th:remove="tag"></span>
             </a>
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                 <li class="dropdown-item"><a href="#" class="nav-link" th:href="@{'/admin/master/users'}" th:text="#{user}"></a></li>
@@ -24,7 +24,7 @@
         </li>
     </ul>
     <ul class="nav nav-pills flex-column" th:fragment="nav_ul(currentNavlistMenu)" th:if="${currentNavlistMenu} == 'master' or ${currentNavlistMenu} == 'userForm'">
-        <li class="nav-item nav-header" th:text="#{admin.master.topForm}"></li>
+        <li class="nav-item fw-bold text-uppercase small text-muted px-3 py-1" th:text="#{admin.master.topForm}"></li>
         <li class="nav-item">
             <a href="#" class="nav-link" th:classappend="${currentNavlistMenu} == 'userForm' ? 'active'" th:href="@{'/admin/master/users'}" th:text="#{user}"></a>
         </li>

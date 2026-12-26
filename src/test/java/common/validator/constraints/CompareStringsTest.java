@@ -9,24 +9,22 @@ import jakarta.validation.ValidatorFactory;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-@CompareStrings.List({
-        @CompareStrings(
-                propertyNames = { "equalTest1", "equalTest2" },
-                comparisonMode = ComparisonMode.EQUAL
-        ),
-        @CompareStrings(
-                propertyNames = { "equalIgnoreCaseTest1", "equalIgnoreCaseTest2" },
-                comparisonMode = ComparisonMode.EQUAL_IGNORE_CASE
-        ),
-        @CompareStrings(
-                propertyNames = { "notEqualTest1", "notEqualTest2" },
-                comparisonMode = ComparisonMode.NOT_EQUAL
-        ),
-        @CompareStrings(
-                propertyNames = { "notEqualIgnoreCaseTest1", "notEqualIgnoreCaseTest2" },
-                comparisonMode = ComparisonMode.NOT_EQUAL_IGNORE_CASE
-        )
-    })
+@CompareStrings(
+        propertyNames = { "equalTest1", "equalTest2" },
+        comparisonMode = ComparisonMode.EQUAL
+    )
+@CompareStrings(
+        propertyNames = { "equalIgnoreCaseTest1", "equalIgnoreCaseTest2" },
+        comparisonMode = ComparisonMode.EQUAL_IGNORE_CASE
+    )
+@CompareStrings(
+        propertyNames = { "notEqualTest1", "notEqualTest2" },
+        comparisonMode = ComparisonMode.NOT_EQUAL
+    )
+@CompareStrings(
+        propertyNames = { "notEqualIgnoreCaseTest1", "notEqualIgnoreCaseTest2" },
+        comparisonMode = ComparisonMode.NOT_EQUAL_IGNORE_CASE
+    )
 class CompareStringsTest {
 
     private static Validator validator;

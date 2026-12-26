@@ -31,23 +31,19 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-@CompareStrings.List({
-    @CompareStrings(
-            propertyNames = { "confirmPassword", "password" },
-            comparisonMode = ComparisonMode.EQUAL,
-            message = "{common.validator.constraints.ConfirmPassword.message}"
-        )
-})
-@UniqueKey.List({
-    @UniqueKey(
-            columnNames = { "username" },
-            model = User.class
-        ),
-    @UniqueKey(
-            columnNames = { "email" },
-            model = User.class
-        )
-})
+@CompareStrings(
+        propertyNames = { "confirmPassword", "password" },
+        comparisonMode = ComparisonMode.EQUAL,
+        message = "{common.validator.constraints.ConfirmPassword.message}"
+    )
+@UniqueKey(
+        columnNames = { "username" },
+        model = User.class
+    )
+@UniqueKey(
+        columnNames = { "email" },
+        model = User.class
+    )
 public class UserDetailsForm implements Serializable {
 
     /** ID */

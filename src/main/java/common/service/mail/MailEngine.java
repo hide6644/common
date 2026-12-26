@@ -82,7 +82,6 @@ public class MailEngine {
      */
     public void sendMessage(SimpleMailMessage simpleMailMessage, String templateName, Map<String, Object> model) {
         try {
-            freemarkerConfiguration.setObjectWrapper(new Java8ObjectWrapper(Configuration.VERSION_2_3_30));
             simpleMailMessage.setText(FreeMarkerTemplateUtils.processTemplateIntoString(freemarkerConfiguration.getTemplate(templateName), model));
             send(simpleMailMessage);
         } catch (Exception e) {
@@ -144,6 +143,9 @@ public class MailEngine {
      *            テンプレートエンジン
      */
     public void setFreemarkerConfiguration(Configuration freemarkerConfiguration) {
+        if (freemarkerConfiguration != null) {
+            freemarkerConfiguration.setObjectWrapper(new Java8ObjectWrapper(Configuration.VERSION_2_3_35));
+        }
         this.freemarkerConfiguration = freemarkerConfiguration;
     }
 

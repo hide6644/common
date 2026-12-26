@@ -6,26 +6,28 @@
     th:with="currentMenu = 'admin', currentNavlistMenu = 'userForm'"
     lang="ja">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <title th:text="#{userForm.title}">userForm.title</title>
 </head>
 <body>
     <div layout:fragment="content">
         <div class="col-sm-9">
             <h3 th:text="#{userForm.heading}">userForm.heading</h3>
-            <form class="form-inline" action="#" method="get" id="searchUser" th:action="@{/admin/master/users}" th:object="${userSearchCriteria}">
-                <div class="form-group mb-2">
-                    <label for="username" class="sr-only" th:text="#{user.username}">user.username</label>
-                    <input type="text" class="form-control input-sm" th:field="*{username}" th:placeholder="#{user.username}" />
+            <form class="row row-cols-lg-auto g-2 align-items-center mb-3" action="#" method="get" id="searchUser" th:action="@{/admin/master/users}" th:object="${userSearchCriteria}">
+                <div class="col-12">
+                    <label for="username" class="visually-hidden" th:text="#{user.username}">user.username</label>
+                    <input type="text" class="form-control form-control-sm" th:field="*{username}" th:placeholder="#{user.username}" />
                 </div>
-                <div class="form-group mb-2">
-                    <label for="email" class="sr-only" th:text="#{user.email}">user.email</label>
-                    <input type="text" class="form-control input-sm" th:field="*{email}" th:placeholder="#{user.email}" />
+                <div class="col-12">
+                    <label for="email" class="visually-hidden" th:text="#{user.email}">user.email</label>
+                    <input type="text" class="form-control form-control-sm" th:field="*{email}" th:placeholder="#{user.email}" />
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm mb-2">
-                    <em class="fas fa-search" aria-hidden="true"></em>
-                    <span th:text="#{button.search}" th:remove="tag">button.search</span>
-                </button>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <em class="fas fa-search" aria-hidden="true"></em>
+                        <span th:text="#{button.search}" th:remove="tag">button.search</span>
+                    </button>
+                </div>
             </form>
             <div th:replace="~{templates/pagelinks :: row_div(${paginatedList})}">
             </div>
@@ -49,7 +51,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <div class="form-actions">
+                <div class="mt-3">
                     <p>
                         <button type="button" class="btn btn-primary" id="button_new" th:value="|@{'/user'}?mode=Add&from=list|">
                             <em class="fas fa-plus" aria-hidden="true"></em>
@@ -100,7 +102,7 @@
         </div>
     </div>
     <div layout:fragment="scripts">
-        <script type="text/javascript" th:inline="javascript">
+        <script th:inline="javascript">
         /*<![CDATA[*/
         $(function() {
           if ($('input[name$=Ids]').length === 0) {

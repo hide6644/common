@@ -2,7 +2,7 @@ package common.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.Date;
+import java.time.Instant;
 
 import jakarta.mail.BodyPart;
 import jakarta.mail.Part;
@@ -56,10 +56,10 @@ class MailEngineTest extends BaseManagerTestCase {
 
     @Test
     void testSend() throws Exception {
-        Date dte = new Date();
+        Instant now = Instant.now();
         mailMessage.setTo("foo@bar.com");
-        String emailSubject = "grepster testSend: " + dte;
-        String emailBody = "Body of the grepster testSend message sent at: " + dte;
+        String emailSubject = "grepster testSend: " + now;
+        String emailBody = "Body of the grepster testSend message sent at: " + now;
         mailMessage.setSubject(emailSubject);
         mailMessage.setText(emailBody);
         mailEngine.send(mailMessage);
@@ -78,9 +78,9 @@ class MailEngineTest extends BaseManagerTestCase {
     void testSendMessageWithAttachment() throws Exception {
         final String attachmentName = "boring-attachment.txt";
 
-        Date dte = new Date();
-        String emailSubject = "grepster testSendMessageWithAttachment: " + dte;
-        String emailBody = "Body of the grepster testSendMessageWithAttachment message sent at: " + dte;
+        Instant now = Instant.now();
+        String emailSubject = "grepster testSendMessageWithAttachment: " + now;
+        String emailBody = "Body of the grepster testSendMessageWithAttachment message sent at: " + now;
 
         ClassPathResource cpResource = new ClassPathResource("/test-attachment.txt");
         // a null from should work

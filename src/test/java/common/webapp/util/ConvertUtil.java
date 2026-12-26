@@ -8,7 +8,8 @@ import java.util.Properties;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
-import org.apache.commons.beanutils.BeanUtils;
+import org.springframework.beans.MutablePropertyValues;
+import org.springframework.beans.PropertyAccessorFactory;
 
 import common.dto.LabelValue;
 import lombok.extern.log4j.Log4j2;
@@ -84,7 +85,7 @@ public final class ConvertUtil {
      */
     public static Object populateObject(Object obj, ResourceBundle rb) {
         try {
-            BeanUtils.copyProperties(obj, convertBundleToMap(rb));
+            PropertyAccessorFactory.forBeanPropertyAccess(obj).setPropertyValues(new MutablePropertyValues(convertBundleToMap(rb)), true, true);
         } catch (Exception e) {
             log.error("Exception occurred populating object:", e);
         }

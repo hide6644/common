@@ -3,7 +3,6 @@ package common.webapp.listener;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -92,8 +91,7 @@ public class StartupListener implements ServletContextListener {
         // WARにバージョン番号が指定されていれば、それを使用する
         // そうでなければ、開発バージョンであると仮定し、日付をバージョン番号に使用する
         if (appVersion == null || appVersion.contains("SNAPSHOT")) {
-            var date = new Date();
-            appVersion = String.valueOf(date.getTime());
+            appVersion = String.valueOf(System.currentTimeMillis());
         }
 
         log.info("Application version set to:{}", appVersion);

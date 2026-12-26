@@ -59,23 +59,19 @@ import lombok.Setter;
 @Indexed
 @XmlRootElement
 @XmlAccessorType(XmlAccessType.PUBLIC_MEMBER)
-@CompareStrings.List({
-    @CompareStrings(
-            propertyNames = { "confirmPassword", "password" },
-            comparisonMode = ComparisonMode.EQUAL,
-            message = "{common.validator.constraints.ConfirmPassword.message}"
-        )
-})
-@UniqueKey.List({
-    @UniqueKey(
-            columnNames = { "username" },
-            model = User.class
-        ),
-    @UniqueKey(
-            columnNames = { "email" },
-            model = User.class
-        )
-})
+@CompareStrings(
+        propertyNames = { "confirmPassword", "password" },
+        comparisonMode = ComparisonMode.EQUAL,
+        message = "{common.validator.constraints.ConfirmPassword.message}"
+    )
+@UniqueKey(
+        columnNames = { "username" },
+        model = User.class
+    )
+@UniqueKey(
+        columnNames = { "email" },
+        model = User.class
+    )
 public final class User extends BaseObject implements Serializable, UserDetails {
 
     /** ユーザ名 */

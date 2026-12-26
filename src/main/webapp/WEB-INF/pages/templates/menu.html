@@ -4,7 +4,7 @@
     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
     lang="ja">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <title>Menu</title>
 </head>
 <body>
@@ -21,7 +21,7 @@
             </li>
             <li class="nav-item dropdown" sec:authorize="hasRole('ROLE_ADMIN')">
                 <a class="nav-link dropdown-toggle" th:classappend="${currentMenu} == 'admin' ? 'active'" href="#" id="dropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span th:text="#{admin.topForm}" th:remove="tag"></span> <span class="caret"></span>
+                    <span th:text="#{admin.topForm}" th:remove="tag"></span>
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                     <li class="dropdown-item"><a href="#" class="nav-link" th:href="@{'/admin/master/top'}" th:text="#{admin.master.topForm}"></a></li>

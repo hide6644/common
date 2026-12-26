@@ -15,11 +15,11 @@ create table app_user (
     credentials_expired_date datetime default null,
     version integer not null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine = InnoDB;
+) default character set utf8mb4 engine = InnoDB;
 
 create table role (
     id integer not null auto_increment,
@@ -27,11 +27,11 @@ create table role (
     description varchar(64) not null,
     version integer not null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine = InnoDB;
+) default character set utf8mb4 engine = InnoDB;
 
 create table user_role (
     user_id integer not null,
@@ -40,4 +40,4 @@ create table user_role (
         user_id,
         role_id
     )
-) default character set utf8 engine = InnoDB;
+) default character set utf8mb4 engine = InnoDB;

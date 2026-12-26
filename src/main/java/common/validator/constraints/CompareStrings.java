@@ -4,6 +4,7 @@ import static java.lang.annotation.ElementType.*;
 import static java.lang.annotation.RetentionPolicy.*;
 
 import java.lang.annotation.Documented;
+import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -16,6 +17,7 @@ import common.validator.constraints.impl.CompareStringsValidator;
  * 入力値の一致、不一致をチェックする.
  */
 @Documented
+@Repeatable(CompareStrings.List.class)
 @Target({ TYPE })
 @Retention(RUNTIME)
 @Constraint(validatedBy = CompareStringsValidator.class)

@@ -1,6 +1,5 @@
 package common.dao;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
@@ -8,8 +7,9 @@ import java.util.ResourceBundle;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
-import org.apache.commons.beanutils.BeanUtils;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.MutablePropertyValues;
+import org.springframework.beans.PropertyAccessorFactory;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -45,13 +45,7 @@ public abstract class BaseDaoTestCase {
 
     protected Object populate(final Object obj) {
         Map<String, String> map = ConvertUtil.convertBundleToMap(rb);
-
-        try {
-            BeanUtils.copyProperties(obj, map);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            log.trace("Copy failed:", e);
-        }
-
+        PropertyAccessorFactory.forBeanPropertyAccess(obj).setPropertyValues(new MutablePropertyValues(map), true, true);
         return obj;
     }
 }

@@ -1,5 +1,6 @@
 create database common;
-grant all privileges on common.* to common identified by 'common_pass';
+create user if not exists 'common'@'%' identified by 'common_pass';
+grant all privileges on common.* to 'common'@'%';
 
 drop server common_backend1;
 drop server common_backend2;
@@ -74,11 +75,11 @@ create table common.app_user (
     credentials_expired_date datetime default null,
     version integer not null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "app_user"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "app_user"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "common_backend1 common_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -89,7 +90,7 @@ create table common.role (
     name varchar(64) not null,
     description varchar(64) not null,
     primary key (name)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "role"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "role"'
     partition by key (name)
 (
     partition pt1 comment = 'srv "common_backend1 common_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -103,7 +104,7 @@ create table common.user_role (
         user_id,
         role_name
     )
-) default character set utf8 engine=spider comment='wrapper "mysql", table "user_role"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "user_role"'
     partition by key (user_id, role_name)
 (
     partition pt1 comment = 'srv "common_backend1 common_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',

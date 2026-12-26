@@ -5,7 +5,7 @@
     layout:decorate="~{templates/layout}"
     lang="ja">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <title th:text="#{loginForm.title}">loginForm.title</title>
 </head>
 <body id="login">
@@ -20,7 +20,7 @@
                 <input type="checkbox" class="form-check-input" name="remember-me" tabindex="3" th:text="#{loginForm.rememberMe}" />
             </label>
             <p>
-                <button type="submit" class="btn btn-lg btn-primary btn-block" tabindex="4">
+                <button type="submit" class="btn btn-lg btn-primary w-100" tabindex="4">
                     <em class="fas fa-sign-in-alt" aria-hidden="true"></em>
                     <span th:text="#{button.login}" th:remove="tag">button.login</span>
                 </button>
@@ -33,7 +33,7 @@
         </form>
     </div>
     <div layout:fragment="scripts">
-        <script type="text/javascript" th:inline="javascript">
+        <script th:inline="javascript">
         /*<![CDATA[*/
         $(function () {
           $('#username').val(Cookies.get('login_username'))

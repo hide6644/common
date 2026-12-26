@@ -38,9 +38,9 @@ jobs:
           name: Import test data
           command: |
             sudo apt update
-            sudo apt install mysql-client
-            mysql -h 127.0.0.1 -u common -pcommon_pass common < src/config/schema.sql
-            mysql -h 127.0.0.1 -u common -pcommon_pass common < src/config/data.sql
+            sudo apt install -y mariadb-client
+            mariadb -h 127.0.0.1 -u common -pcommon_pass common < src/config/schema.sql
+            mariadb -h 127.0.0.1 -u common -pcommon_pass common < src/config/data.sql
       # Then run tests!
       - run:
           name: Test
@@ -57,7 +57,7 @@ jobs:
       # Generate a site.
       - run:
           name: Site
-          command: mvn jacoco:report coveralls:report
+          command: mvn jacoco:report
       - store_artifacts:
           path: target/site
           destination: reports

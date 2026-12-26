@@ -6,7 +6,7 @@
     th:with="currentMenu = ${param.from} != null and ${param.from[0]} == 'list' ? 'admin' : 'userSaveForm'"
     lang="ja">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <title th:text="#{userSaveForm.title}">userForm.title</title>
 </head>
 <body th:with="listMode = ${param.from} != null and ${param.from[0]} == 'list'">
@@ -34,7 +34,7 @@
                     <label for="username" th:text="#{user.username}">user.username</label>
                     <input type="text" class="form-control" readonly="readonly" th:field="*{username}" />
                 </div>
-                <div class="form-row" th:if="${addMode}">
+                <div class="row" th:if="${addMode}">
                     <div class="col-md-6 mb-3">
                         <label for="password">
                             <span th:text="#{user.password}" th:remove="tag">user.password</span> <span class="required">*</span>
@@ -52,7 +52,7 @@
                     <a href="#" th:if="${listMode}" th:href="|@{'/updatePassword'}?from=list|" th:text="#{userSaveForm.password.request}">userSaveForm.password.request</a>
                     <a href="#" th:unless="${listMode}" th:href="@{'/updatePassword'}" th:text="#{userSaveForm.password.request}">userSaveForm.password.request</a>
                 </div>
-                <div class="form-row">
+                <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="firstName">
                             <span th:text="#{user.firstName}" th:remove="tag">user.firstName</span> <span class="required">*</span>
@@ -84,24 +84,24 @@
                         <span th:text="#{user.accountLocked}" th:remove="tag">user.accountLocked</span>
                     </label>
                 </div>
-                <div class="form-row" th:if="${listMode}">
+                <div class="row" th:if="${listMode}">
                     <div class="col-md-6 mb-3">
                         <label for="accountExpiredDate" th:text="#{user.accountExpiredDate}">user.accountExpiredDate</label>
-                        <div class="input-group date" id="accountExpiredDatePicker" data-target-input="nearest">
-                            <input type="text" class="form-control datetimepicker-input" th:classappend="${#fields.hasErrors('accountExpiredDate')} ? is-invalid" th:field="*{accountExpiredDate}" th:placeholder="#{datetimepicker.format}" data-target="#accountExpiredDatePicker" />
-                            <div class="input-group-text" data-target="#accountExpiredDatePicker" data-toggle="datetimepicker">
+                        <div class="input-group" id="accountExpiredDatePicker" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input type="text" class="form-control" th:classappend="${#fields.hasErrors('accountExpiredDate')} ? is-invalid" th:field="*{accountExpiredDate}" th:placeholder="#{datetimepicker.format}" data-td-target="#accountExpiredDatePicker" />
+                            <span class="input-group-text" data-td-target="#accountExpiredDatePicker" data-td-toggle="datetimepicker">
                                 <em class="fas fa-calendar"></em>
-                            </div>
+                            </span>
                         </div>
                         <span class="invalid-feedback" th:each="err : ${#fields.errors('accountExpiredDate')}" th:text="${err}"></span>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="credentialsExpiredDate" th:text="#{user.credentialsExpiredDate}">user.credentialsExpiredDate</label>
-                        <div class="input-group date" id="credentialsExpiredDatePicker" data-target-input="nearest">
-                            <input type="text" class="form-control datetimepicker-input" th:classappend="${#fields.hasErrors('credentialsExpiredDate')} ? is-invalid" th:field="*{credentialsExpiredDate}" th:placeholder="#{datetimepicker.format}" data-target="#credentialsExpiredDatePicker" />
-                            <div class="input-group-text" data-target="#credentialsExpiredDatePicker" data-toggle="datetimepicker">
+                        <div class="input-group" id="credentialsExpiredDatePicker" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input type="text" class="form-control" th:classappend="${#fields.hasErrors('credentialsExpiredDate')} ? is-invalid" th:field="*{credentialsExpiredDate}" th:placeholder="#{datetimepicker.format}" data-td-target="#credentialsExpiredDatePicker" />
+                            <span class="input-group-text" data-td-target="#credentialsExpiredDatePicker" data-td-toggle="datetimepicker">
                                 <em class="fas fa-calendar"></em>
-                            </div>
+                            </span>
                         </div>
                         <span class="invalid-feedback" th:each="err : ${#fields.errors('credentialsExpiredDate')}" th:text="${err}"></span>
                     </div>
@@ -113,7 +113,7 @@
                     </select>
                     <span class="invalid-feedback" th:each="err : ${#fields.errors('roles')}" th:text="${err}"></span>
                 </div>
-                <div class="form-actions">
+                <div class="mt-3">
                     <button type="submit" class="btn btn-primary">
                         <em class="fas fa-check" aria-hidden="true"></em>
                         <span th:if="${addMode}" th:text="#{button.add}" th:remove="tag">button.add</span>
@@ -132,7 +132,7 @@
         </div>
     </div>
     <div layout:fragment="scripts">
-        <script type="text/javascript" th:inline="javascript" th:if="${listMode}">
+        <script th:inline="javascript" th:if="${listMode}">
         /*<![CDATA[*/
         new tempusDominus.TempusDominus(document.getElementById('accountExpiredDatePicker'), {
           localization: {
@@ -148,7 +148,7 @@
         })
         /*]]>*/
         </script>
-        <script type="text/javascript" th:inline="javascript">
+        <script th:inline="javascript">
         /*<![CDATA[*/
         $(function () {
           $('#button_cancel').on('click', function() {

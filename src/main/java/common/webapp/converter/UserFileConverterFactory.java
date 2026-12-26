@@ -2,19 +2,13 @@ package common.webapp.converter;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
-import org.jxls.reader.XLSDataReadException;
+import org.apache.poi.EncryptedDocumentException;
 import org.springframework.core.io.ClassPathResource;
-import org.xml.sax.SAXException;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
@@ -26,7 +20,7 @@ import common.entity.BaseObjects;
 import common.entity.User;
 import common.entity.Users;
 import common.exception.FileException;
-import common.webapp.converter.util.JxlsFileReader;
+import common.webapp.converter.util.ExcelFileReader;
 import common.webapp.converter.util.XmlFileReader;
 
 /**
@@ -81,18 +75,19 @@ public class UserFileConverterFactory {
      */
     private static FileConverter<User> createExcelConverter() {
         return multipartFile -> {
-            Map<String, List<User>> model = new HashMap<>();
-            model.put("Users", new ArrayList<>());
-
             try {
-                if (JxlsFileReader.read(new ClassPathResource("/common/webapp/converter/User.xml"), multipartFile, model).isStatusOK()) {
-                    return model.get("Users");
-                } else {
-                    throw new FileException("errors.convert");
-                }
+                return ExcelFileReader.read(multipartFile, 1, 5, values -> {
+                    var user = new User();
+                    user.setUsername(values[0]);
+                    user.setPassword(values[1]);
+                    user.setFirstName(values[2]);
+                    user.setLastName(values[3]);
+                    user.setEmail(values[4]);
+                    return user;
+                });
             } catch (IOException e) {
                 throw new FileException("errors.io", e);
-            } catch (IllegalArgumentException | InvalidFormatException | XLSDataReadException | SAXException e) {
+            } catch (EncryptedDocumentException | IllegalArgumentException e) {
                 throw new FileException("errors.convert", e);
             }
         };

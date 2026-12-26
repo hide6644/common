@@ -28,7 +28,7 @@ import common.exception.DatabaseException;
 import common.service.UserManager;
 import common.service.mail.UserMail;
 import common.validator.groups.Modify;
-import common.webapp.propertyeditors.LocalDateTimeEditor;
+import common.webapp.formatters.LocalDateTimeFormatter;
 import lombok.extern.log4j.Log4j2;
 
 /**
@@ -54,7 +54,7 @@ public class UserController extends BaseController {
     @InitBinder
     public void initBinder(WebDataBinder binder) {
         super.initBinder(binder);
-        binder.registerCustomEditor(LocalDateTime.class, new LocalDateTimeEditor(DateTimeFormatter.ofPattern(getText("date.time.format")), true));
+        binder.addCustomFormatter(new LocalDateTimeFormatter(DateTimeFormatter.ofPattern(getText("date.time.format")), true));
     }
 
     /**
